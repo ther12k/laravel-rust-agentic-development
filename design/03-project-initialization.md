@@ -131,4 +131,4 @@ The ERD must be derived from the approved product domain; do not invent an inven
 
 ## Existing PHP project is not a fresh project
 
-Do not run this greenfield sequence over existing PHP files. Use the [migration prompt](../prompts/migrate-php-laravel-to-rust.md), assess compatibility and obtain design approval first. Only then create a separately scoped target Rust skeleton.
+Do not run this greenfield sequence over an existing project. Existing Rust adoption preserves the application and does not re-scaffold; ordinary PHP adoption stays in PHP. Only an explicitly requested and approved read-only assessment may evaluate a PHP→Rust path. Use the [migration prompt](../prompts/migrate-php-laravel-to-rust.md), then keep assessment, design, implementation, data movement, cutover and retirement as separate approvals. Create a separately scoped target Rust skeleton only after implementation approval. For existing PHP database isolation, follow the [per-engine identity and isolation contract](../skills/laravel-rust-stack/references/migration-database-isolation.md).

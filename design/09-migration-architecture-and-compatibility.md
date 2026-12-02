@@ -14,7 +14,7 @@ flowchart LR
   M[Single approved schema authority] --> DB
 ```
 
-Illustrative only. One authoritative writer per capability (including jobs/imports/callbacks). Share business tables only with reviewed permissions and compatibility. Do not share session or queue tables just because names match. A monolithic cutover may be simpler for a small app if all parity and recovery evidence exists; don't force an ingress split through tightly coupled workflows.
+Illustrative only. Keep the exact existing database product/version by default. One authoritative writer per capability (including jobs/imports/callbacks). Share business tables only with reviewed permissions and compatibility. Do not share session or queue tables just because names match. Treat MySQL and MariaDB as separate targets; SQLite uses run-owned files rather than a required database service. A monolithic cutover may be simpler for a small app if all parity and recovery evidence exists; don't force an ingress split through tightly coupled workflows. See the [database identity and isolation contract](../skills/laravel-rust-stack/references/migration-database-isolation.md).
 
 ## Capability mapping, not mechanical translation
 

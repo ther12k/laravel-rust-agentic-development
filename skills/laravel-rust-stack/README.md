@@ -12,11 +12,11 @@ Extract so `~/.zcode/skills/laravel-rust-stack/SKILL.md` exists (or use `<projec
 
 **Existing Rust:** Adopt this Laravel Rust project using adopt-project and laravel-rust-stack. Preserve current architecture and behavior; start read-only.
 
-**PHP migration:** Assess this existing PHP Laravel project for migration to Laravel Rust using adopt-project and laravel-rust-stack. Preserve existing database engine, data, routes, auth, UI and integrations. Inventory compatibility, packages, ownership and recovery risks; compare remaining on PHP against staged migration. No code changes, scripts, installers, migration execution or production access until approved. Stop at the first decision gate.
+**PHP migration assessment:** Only when explicitly requested, assess this existing PHP Laravel project using adopt-project and laravel-rust-stack. Keep ordinary PHP adoption in PHP. Preserve the existing database engine, schema, IDs, routes, auth, UI and integrations by default. Perform only the approved read-only feasibility assessment, compare staying on PHP against staged migration, and stop at the first decision gate. Assessment does not authorize tests, scripts, installers, data movement, implementation, cutover or retirement.
 
 ## Migration resources
 
-[Lifecycle](references/migration.md) · [Compatibility](references/migration-compatibility.md) · [Cutover/recovery](references/migration-cutover.md) · [Acceptance](references/migration-acceptance.md)
+[Lifecycle](references/migration.md) · [Database identity and isolation](references/migration-database-isolation.md) · [Compatibility](references/migration-compatibility.md) · [Cutover/recovery](references/migration-cutover.md) · [Acceptance](references/migration-acceptance.md) · [Synthetic worked assessment (NOT_RUN)](references/worked-migration-assessment.md)
 
 Templates: [assessment](templates/migration-assessment.md), [matrix](templates/migration-compatibility-matrix.md), [ownership](templates/migration-ownership.md), [slice issue](templates/migration-issue.md), [evidence](templates/migration-evidence.md), [runbook](templates/migration-cutover.md).
 

@@ -1,0 +1,33 @@
+name: Feature request
+description: Propose a change to the design or skill contract.
+title: "feat: "
+labels: [type:feature]
+body:
+  - type: markdown
+    attributes:
+      value: Do not include credentials, private data, or sensitive vulnerability details. See SECURITY.md.
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Affected mode
+      options:
+        - Fresh Laravel Rust initialization
+        - Existing Laravel Rust adoption
+        - Explicit PHP Laravel migration
+        - Shared or not specific to a mode
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Problem, proposal, and alternatives
+      description: Explain why the current behavior is insufficient and what should stay unchanged.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Acceptance criteria
+      description: Separate static checks, installed invocation, framework execution, and migration compatibility as applicable.
+    validations:
+      required: true
