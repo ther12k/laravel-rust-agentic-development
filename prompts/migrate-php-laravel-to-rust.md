@@ -22,4 +22,4 @@ Do not execute PHP scripts, Composer hooks, Artisan, tests, migrations or Rust i
 
 ---
 
-After approval, invoke only the next authorized phase. The agent should create a separate Rust workspace, verify hard compatibility cases first, then port one capability at a time with differential tests and one writer per capability. Never infer cutover approval from implementation approval. Use the included cutover runbook for later separately authorized rehearsal and release.
+Invoke only the next explicitly authorized phase. A positive assessment recommendation — including `GO_TO_DESIGN` — is not implementation approval. Do not create the Rust target workspace or implement any slice until I explicitly approve the A2 implementation scope (named workspace, capability slice, synthetic fixtures and checks); A1 approval authorizes design only. Once A2 is approved, verify hard compatibility cases first, then port one capability at a time with differential tests and one writer per capability. Never infer cutover approval from implementation approval. Use the included cutover runbook for later separately authorized rehearsal and release.

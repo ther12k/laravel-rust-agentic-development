@@ -7,7 +7,9 @@
 
 ## Labels
 
-Reuse `bug`, `enhancement`, or `documentation` for the contribution type. When useful, triage by `mode:greenfield`, `mode:rust-adoption`, or `mode:php-migration` and add `validation`, `marketplace`, or `experimental` where applicable. These additional labels are proposed conventions, not claims that the labels exist. Do not conflate priority or risk with mode, or track status in both Projects and labels.
+Use the Kit's convention: `type:feature`, `type:bug`, or `type:task` for the contribution type; keep `priority:p0..p3` and `risk:low/medium/high` separate from it; add optional `area:*` labels where applicable. Triaging by mode is also proposed: `mode:greenfield`, `mode:rust-adoption`, or `mode:php-migration`, plus `validation`, `marketplace`, or `experimental` where applicable.
+
+These labels are proposed, not configured remotely yet; only GitHub's default `bug`, `enhancement`, and `documentation` labels exist today. Until an authorized remote action creates the proposed labels, maintainers apply existing ones by hand as a temporary mapping: `type:bug`→`bug`, `type:feature`→`enhancement`, documentation work under `type:task`→`documentation`. Issue forms reference the proposed labels, and automatic application is not claimed until they exist. Creating, renaming, or deleting remote labels is a separate approval. Do not conflate priority or risk with mode, or track status in both Projects and labels.
 
 ## Static verification
 

@@ -1,6 +1,7 @@
 name: Engineering task
 description: Scope documentation, validation, or distribution maintenance.
 title: "chore: "
+labels: [type:task]
 body:
   - type: markdown
     attributes:

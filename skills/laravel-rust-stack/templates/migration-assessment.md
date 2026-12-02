@@ -8,7 +8,7 @@ PHP/Laravel/Composer versions and exact database product/version: TBD
 Target candidate framework/driver/toolchains and beta acceptance: TBD
 
 ## Why migrate?
-Business goal, measured baseline/bottleneck, expected outcome, costs, alternatives (including staying on PHP), proposed decision GO / NO_GO / DEFER. Do not assume Rust is faster for this workload. Separate framework benchmark claims from application measurements.
+Business goal, measured baseline/bottleneck, expected outcome, costs, alternatives (including staying on PHP), proposed outcome `GO_TO_DESIGN`, `DEFER`, `NO_GO` or `STAY_PHP` (the same outcomes as the [migration lifecycle](../references/migration.md); a recommendation is not an approval record). Do not assume Rust is faster for this workload. Separate framework benchmark claims from application measurements.
 
 ## Inventory
 | Area | Actual source evidence | Target gap / consequence | Status |
