@@ -1,0 +1,25 @@
+name: Engineering task
+description: Scope documentation, validation, or distribution maintenance.
+title: "chore: "
+body:
+  - type: markdown
+    attributes:
+      value: Do not include credentials, private data, or sensitive vulnerability details. See SECURITY.md.
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Affected mode
+      options:
+        - Fresh Laravel Rust initialization
+        - Existing Laravel Rust adoption
+        - Explicit PHP Laravel migration
+        - Shared or not specific to a mode
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope and acceptance criteria
+      description: Identify affected files, dependencies, expected evidence, exclusions, and any approvals needed.
+    validations:
+      required: true

@@ -2,18 +2,17 @@
 
 **Research snapshot:** 2026-12-02 · **Status:** experimental design/profile, not runtime-validated.
 
-This is the updated full Markdown package, including the original greenfield design, an installable ZCode companion skill, and a new explicit PHP Laravel → Laravel Rust migration workflow. It is not a generated application, automatic converter, fixed starter or published marketplace release.
+This repository contains the v2 design and the standalone Markdown skill for Laravel Rust initialization, adoption, and explicit PHP Laravel migration assessment. It is not an application starter, automatic converter, or published marketplace release.
 
 ## Choose your mode
 
 | Your project | Skills and prompt |
 |---|---|
-| Fresh Laravel Rust | `initialize-project` + `laravel-rust-stack`; [initialize](prompts/initialize-laravel-rust.md) |
-| Existing Rust | `adopt-project` + `laravel-rust-stack`; scoped adoption request |
-| Existing PHP Laravel | `adopt-project` + `laravel-rust-stack`; [migration assessment](prompts/migrate-php-laravel-to-rust.md) |
-| Plugin maintenance | [maintainer handoff](prompts/integrate-into-agentic-development-kit.md) |
+| Fresh Laravel Rust | Explicitly opt in to the experimental profile with `initialize-project` and `laravel-rust-stack`; use the [initialization prompt](prompts/initialize-laravel-rust.md). |
+| Existing Laravel Rust | Use `adopt-project` with `laravel-rust-stack` for a scoped adoption. Preserve the application and its native guidance; do not re-scaffold. |
+| Existing PHP Laravel | Ordinary `adopt-project` stays PHP. Only an explicit request and approval start the read-only [migration assessment](prompts/migrate-php-laravel-to-rust.md) with `laravel-rust-stack`. |
 
-Elysia remains the recommended default in the broader kit. Rust beta acceptance and explicit migration consent are required; do not migrate any existing application implicitly. Docker-first engineering remains standard. PHP migration preserves the existing database engine, business behavior and source repository by default. The correct outcome may be to retain PHP.
+Elysia remains the Kit's recommended default. Docker-first engineering remains standard, without requiring a PostgreSQL service for migration. Preserve the existing PHP application's database engine, business behavior and source repository by default. Keeping PHP is a valid outcome. See the [synthetic, unexecuted worked assessment](skills/laravel-rust-stack/references/worked-migration-assessment.md).
 
 ## Design reading order
 
@@ -31,8 +30,8 @@ Elysia remains the recommended default in the broader kit. Rust beta acceptance 
 
 ## Install the included skill
 
-Copy the entire [skills/laravel-rust-stack/](skills/laravel-rust-stack/README.md) directory into `~/.zcode/skills/` or `<project>/.zcode/skills/`. Keep references and templates together. Refresh skills, open a new task and verify discovery. Load alongside the existing Agentic Development Kit lifecycle skill. Reconcile existing local/plugin duplicates before testing. Do not replace the Laravel-generated native skills. The profile includes four migration references and six migration templates in addition to existing framework guidance. No executable installer, app code, global hooks, credentials or migration scripts are included.
+Copy the entire [skill directory](skills/laravel-rust-stack/README.md) into a supported user or project `.zcode/skills/` or `.agents/skills/` root. Refresh discovery and invoke `laravel-rust-stack` in a new task. Open resources from the skill directory, not the application root. Leave native Laravel skills and `AGENTS.md` in place. The canonical source is here; the [proposed Kit bundle](design/07-marketplace-integration.md) will use a pinned generated copy, not an independent editable skill. It is not yet shipped.
 
 ## Validation scope
 
-All deliverables are Markdown. Original greenfield guidance is retained with migration-mode clarifications. Official documentation was consulted for current database-driver support and migration-related APIs; the proposed PHP/Rust compatibility and cutover workflow has not been executed. Relative references, skill frontmatter, code-fence consistency, ZIP integrity and standalone skill contents are statically checked. Validation did not include Laravel builds, Mermaid rendering, real migrations, Docker runs, native ZCode skill invocation or production deployment. All acceptance scenarios start NOT_RUN. Verify exact versions and current documentation for every actual project.
+The distributable skill is Markdown-only. This repository also contains tooling for the static `docs-package` checks; see [Contributing](CONTRIBUTING.md#static-verification). Report static package checks, live ZCode invocation, Laravel Rust runtime execution and same-engine migration compatibility separately. Mermaid syntax checking does not prove rendering. No live invocation, framework build, database run, parity check or deployment is established by this design. Acceptance scenarios are `NOT_RUN`; verify exact versions and current docs for any real project.

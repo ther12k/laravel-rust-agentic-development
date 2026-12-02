@@ -1,6 +1,6 @@
 # Copy-paste prompt — Initialize a Laravel Rust project in ZCode
 
-Select `initialize-project` and `laravel-rust-stack` in a new task (or explicitly ask the agent to load both).
+Use this prompt only for a genuinely fresh Laravel Rust project. Select `initialize-project` and `laravel-rust-stack` in a new task (or explicitly ask the agent to load both). For an existing Rust project, use adoption without re-scaffolding. Ordinary adoption of a PHP Laravel project stays in PHP; only use the separate [PHP migration assessment prompt](migrate-php-laravel-to-rust.md) when explicitly requesting that read-only assessment.
 
 ---
 
@@ -26,7 +26,7 @@ Use our interactive discovery, PRD, architecture, ERD, sequence diagrams, deploy
 
 Preserve the official Laravel AGENTS.md and framework skills. Extend them with our engineering standards rather than replacing them.
 
-Establish explicit PostgreSQL test isolation before running any application test or migration.
+Establish test isolation for the approved engine before running any application test or migration. PostgreSQL is the fresh-project preference; if SQLite is explicitly selected, use a unique per-run file and do not require a database service. For an existing PHP migration, follow the [engine-specific identity and isolation contract](../skills/laravel-rust-stack/references/migration-database-isolation.md) instead of assuming PostgreSQL.
 
 Keep Docker mandatory. Verify actual production image contents, frontend assets, application startup and compiled migration commands.
 

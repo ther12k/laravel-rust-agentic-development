@@ -4,8 +4,8 @@ Task/issue: TBD · Owner: TBD · Date: TBD
 
 Source PHP repository, revision and dirty-state record: TBD
 Target Rust workspace/revision (not created until approved): TBD
-PHP/Laravel/Composer and database engine/version: TBD
-Target candidate framework/toolchains and beta acceptance: TBD
+PHP/Laravel/Composer versions and exact database product/version: TBD
+Target candidate framework/driver/toolchains and beta acceptance: TBD
 
 ## Why migrate?
 Business goal, measured baseline/bottleneck, expected outcome, costs, alternatives (including staying on PHP), proposed decision GO / NO_GO / DEFER. Do not assume Rust is faster for this workload. Separate framework benchmark claims from application measurements.
@@ -31,4 +31,4 @@ Link compatibility matrix, ownership register, as-built diagrams, existing PRD a
 | DEC-___ | Identity and session transition | Affected capability | OPEN |
 | DEC-___ | RPO, RTO, downtime, rollback window | Cutover design | OPEN |
 
-Approval record: assessment only / baseline / design / implementation / staging rehearsal / production cutover / retirement. Mark each separately; no approval inferred from this template. Next authorized action: TBD. Blocker: TBD.
+Approval record (mark each independently; no approval is inferred): A0 read-only assessment; A1 design; A2 named implementation slice; A3 named data export/copy/import/backfill; A4 staging rehearsal; A4 production cutover; A5 named legacy retirement. Status/owner/scope/evidence for each: TBD. Next authorized action: TBD. Blocker: TBD.

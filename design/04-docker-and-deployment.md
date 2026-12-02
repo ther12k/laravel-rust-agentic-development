@@ -1,8 +1,10 @@
 # Docker, runtime packaging and deployment design
 
-Docker is mandatory for development, verification and production packaging. The host need not have the selected compiler or Node version installed. Use persistent task workspaces, run-owned resources, pinned toolchain/service images and a clean-checkout setup.
+For fresh initialization, Docker Compose is required for development, verification and production packaging. For adoption, Docker is the kit's target standard; preserving or adapting an existing workflow without Docker requires an explicit approved exception. Do not alter a PHP production topology during read-only assessment. Build an approved Rust target separately. The host need not have the selected compiler or Node version installed. Use persistent task workspaces, run-owned resources, pinned toolchain/service images and a clean-checkout setup.
 
-## Development topology
+## Development topology — greenfield PostgreSQL example
+
+This diagram shows the fresh-project preference only. PostgreSQL is not a migration/adoption database requirement. Migration mode preserves the exact source engine by default; SQLite uses isolated per-run files and needs no database service.
 
 ```mermaid
 flowchart TD
@@ -22,7 +24,9 @@ flowchart TD
 
 Use explicit binding and HMR configuration. Default host-published development ports to loopback; do not publish PostgreSQL by default. Never mount the host Docker socket into application containers. Use scoped Cargo artifacts to reduce build time without sharing writable task state accidentally. Budget compiler memory, disk and build time; report genuine capacity blockers.
 
-## Verification topology
+## Verification topology — greenfield PostgreSQL example
+
+The PostgreSQL node is illustrative for fresh projects, not a requirement for existing projects. Migration verification uses the exact current engine; for SQLite it uses isolated run-owned files rather than a database service. See the [per-engine isolation reference](../skills/laravel-rust-stack/references/migration-database-isolation.md).
 
 ```mermaid
 flowchart LR
@@ -36,9 +40,11 @@ flowchart LR
     H --> C[Owned-resource cleanup]
 ```
 
-Build/dependency phases may need registry egress; restrict test-phase egress according to requirements and verify it with harmless canaries. No inherited `.env`, persistent developer data, production credentials, shared database or silent fallback. Prove two concurrent runs cannot share DB resources. Use unique Compose project and volume identity, bounded readiness and teardown, and fail if mandatory cleanup fails.
+Build/dependency phases may need registry egress; restrict test-phase egress according to requirements and verify it with harmless canaries. No inherited `.env`, persistent developer data, production credentials, shared database or silent fallback. Prove two concurrent runs cannot share database resources. Use a unique Compose project and volume identity for service-backed disposable databases; with SQLite, use distinct run-owned files and no database service. Verify active target identity before framework boot and mutation, use bounded readiness and teardown, and fail if mandatory cleanup fails. Follow the [database isolation contract](../skills/laravel-rust-stack/references/migration-database-isolation.md).
 
-## Production topology
+## Production topology — greenfield PostgreSQL example
+
+This shows a fresh-project topology only; its PostgreSQL node is not a requirement for an existing PHP migration. Preserve the source engine and migration ownership unless a separately approved design changes them.
 
 ```mermaid
 flowchart TD
@@ -71,4 +77,4 @@ See the [delivery reference](../skills/laravel-rust-stack/references/delivery.md
 
 ## PHP coexistence and recovery extension
 
-Do not remove the legacy PHP image or migration runner simply because a Rust image builds. Preserve the existing engine, schema authority and rollback artifact. Use capability-specific writer, queue and routing ownership. Test new-write readability in PHP before assuming traffic rollback is safe. See [migration execution and release](10-migration-execution-and-release.md).
+Do not remove the legacy PHP image or migration runner simply because a Rust image builds. Preserve the exact existing database product/version, schema authority and rollback artifact. Keep PostgreSQL, MySQL, MariaDB and SQLite isolation engine-specific; MySQL and MariaDB are distinct targets, and SQLite uses per-run files without requiring a database service. Verify active target identity, schema readiness and the actual migration ledger before a migration runner or application test can mutate anything. Assign capability-specific route, writer, queue and scheduler ownership. Test whether PHP can safely read Rust-written data before assuming traffic rollback is safe. See the [database identity and isolation contract](../skills/laravel-rust-stack/references/migration-database-isolation.md) and [migration execution and release](10-migration-execution-and-release.md).

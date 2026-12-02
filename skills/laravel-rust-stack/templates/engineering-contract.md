@@ -8,7 +8,8 @@ Status: PROPOSED — no implied approval or executed results.
 | CLI / skeleton provenance | TBD | TBD |
 | Rust toolchain and features | TBD | TBD |
 | Node/npm/frontend tooling | TBD | TBD |
-| PostgreSQL version and image digest | TBD | TBD |
+| Database product/engine and exact version; server image/digest or SQLite runtime/file target | TBD | TBD |
+| Test target identity, schema/ledger, parallel isolation and owned cleanup | TBD | TBD |
 | Inertia / external API / SSR | TBD | TBD |
 | Authentication / tenancy | TBD | TBD |
 | Queues, workflows, storage | TBD | TBD |
@@ -22,4 +23,4 @@ Task/issue, repo, branch and workspace; tested revision; phase; completed work; 
 
 ## Migration-only extension
 
-If explicit PHP→Rust mode is approved, link the [assessment](migration-assessment.md), [compatibility matrix](migration-compatibility-matrix.md), [ownership register](migration-ownership.md) and [cutover runbook](migration-cutover.md). Record both runtime versions, retained database engine, migration authority and compatibility/recovery decisions. No automatic schema, frontend or engine replacement.
+If explicit PHP→Rust mode is approved, link the [assessment](migration-assessment.md), [compatibility matrix](migration-compatibility-matrix.md), [ownership register](migration-ownership.md), [cutover runbook](migration-cutover.md) and [database identity/isolation reference](../references/migration-database-isolation.md). Record source and target framework/runtime versions, exact retained database product/version, active identity assertions, schema/ledger authority, parallel target design, cleanup ownership, and compatibility/recovery decisions. MySQL and MariaDB need separate evidence; SQLite uses run-owned files and does not require a database service. No automatic schema, frontend or engine replacement.

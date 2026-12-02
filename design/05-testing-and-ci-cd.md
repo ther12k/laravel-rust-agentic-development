@@ -1,8 +1,14 @@
 # Verification, security and GitHub CI/CD
 
+## Standalone docs-package validation
+
+This repository's `docs-package` checks the standalone Markdown and skill, not an application. Follow [CONTRIBUTING.md](../CONTRIBUTING.md#static-verification) to run the same checks and negative fixtures locally. CI reports the stable job on PRs to `main` and pushes to `main`, without path filtering. No framework code, Docker, Cargo or databases are needed. Mermaid grammar checking does not prove rendering. Structural checks and limited redacted credential/private-file checks do not prove semantic migration policy or exclude all sensitive data; human review is required.
+
+Report four independent evidence classes: static package and policy review, installed ZCode invocation and reference access, actual Laravel Rust framework execution, and same-engine PHP migration compatibility (including parity and rollback). Passing one class does not establish another or prove production readiness. A local pass is not a hosted Actions run, and a workflow file is not branch-protection enforcement.
+
 ## Database safety before any framework test boot
 
-The version of Laravel Rust described in the research snapshot can load `.env` settings into test configuration, including DATABASE_URL. Its refresh helper can create/rebuild numbered test databases. Inspect the selected implementation, and validate explicit disposable target identity **before any connection or mutation**. Use independent test credentials on a dedicated disposable cluster, not a shared production/admin role. Guard reset, refresh, seed and `laravel migrate:fresh`; do not invoke destructive commands against persistent data. Separate runtime, migration and test administration privileges. `--force` is a release-only authorized action, not an agent permission bypass.
+The version of Laravel Rust described in the research snapshot can load `.env` settings into test configuration, including `DATABASE_URL`. Its refresh helper can create/rebuild numbered test databases. Inspect the selected implementation. Validate the configured disposable endpoint or file against the run manifest **before connecting**, then verify the active target through a non-mutating probe before framework boot or mutation. Use independent test credentials against an isolated, disposable server for a server engine, or a per-run disposable file or directory for SQLite, as described in the [delivery reference](../skills/laravel-rust-stack/references/delivery.md). Guard reset, refresh, seed and `laravel migrate:fresh`; do not invoke destructive commands against persistent data. Separate runtime, migration and test administration privileges. `--force` is a release-only authorized action, not an agent permission bypass.
 
 Prove wrong-target refusal, missing-configuration failure, parallel isolation and cleanup on success and failure. Native transaction-scoped test data may not be visible to real queue workers: use an appropriate committed fixture and test real worker behavior when required.
 
@@ -12,8 +18,8 @@ Prove wrong-target refusal, missing-configuration failure, parallel isolation an
 |---|---|
 | Fast/static | Rustfmt, Cargo check, Clippy, frontend lint/type checks; no DB |
 | Unit | Native Rust tests without DB |
-| Feature/integration | `#[laravel::test]` where supported, real PostgreSQL, typed validation, access denial, transactions and constraints |
-| Migration | Normal compiled runner, fresh, rerun, upgrade if prior schema exists, expected catalog and journal |
+| Feature/integration | `#[laravel::test]` where supported, selected real database engine (PostgreSQL is the greenfield preference), typed validation, access denial, transactions and constraints |
+| Migration | Normal runner against the selected engine: fresh and rerun in disposable fixtures; prior-schema and ledger upgrades when applicable; verify resulting schema and journal |
 | Browser | Playwright against actual Inertia routes; input, session/CSRF, persistence, loading/empty/error behavior |
 | Security | Auth and resource isolation regressions plus separate dependency/code/secret/image scanning |
 | Image | Production binary, assets, health, permissions, storage, migration execution |
@@ -36,7 +42,7 @@ cargo build --locked --release
 
 These commands are examples, not an installation script. Determine build ordering from generated config and build.rs; frontend assets or compile-time environment may be required before Rust compilation. Do not enable every feature blindly. Avoid formatting mutations in CI and avoid disabling warnings to get green checks. Define a small common Docker-first interface such as dev/check/test/integration/migrations/browser/verify/build using the project's native tools. Reuse entrypoints in CI. Fast checks do not need a database. Explicitly classify test inventory, reject zero required tests or unexpected skips, propagate actual exit codes and cleanup failures. Reuse unchanged-revision evidence only where environment and requirements match; rerun relevant checks and required CI after a changed integration candidate.
 
-## CI design
+## Application CI design (not this repository's workflow)
 
 ```mermaid
 flowchart TD
@@ -78,10 +84,10 @@ A proposed security exception is not approved. Record advisory ID, exact affecte
 
 ## GitHub task and delivery contract
 
-Use canonical issue, label, PR and merge templates already provided by the Agentic Development Kit. Reuse them rather than introduce a competing tracker. Defaults: feature, bug and engineering-task forms; priority and risk separate; optional area labels; status in Projects or fallback labels, not both. Issue acceptance criteria map to actual tests/evidence. Use short-lived task branches, scoped commits, draft PRs, independent review appropriate to risk and owner-authorized merge. Squash is the default, with a deliberate ancestry-preserving exception when needed for stacked PRs. Detect local-only prerequisite commits and retarget safely after dependency merges; do not force-push or alter a dirty original checkout without authorization.
+For applications using the Kit, use its canonical issue, label, PR and merge templates rather than introduce a competing tracker. Standalone repository contributions follow [CONTRIBUTING.md](../CONTRIBUTING.md). Defaults: feature, bug and engineering-task forms; priority and risk separate; optional area labels; status in Projects or fallback labels, not both. Issue acceptance criteria map to actual tests/evidence. Use short-lived task branches, scoped commits, draft PRs, independent review appropriate to risk and owner-authorized merge. Squash is the default, with a deliberate ancestry-preserving exception when needed for stacked PRs. Detect local-only prerequisite commits and retarget safely after dependency merges; do not force-push or alter a dirty original checkout without authorization.
 
 Keep local verification, actual GitHub workflow execution, branch-protection enforcement and release readiness distinct. Use separate release/deployment workflows and credentials; publish only after approval. See the [delivery reference](../skills/laravel-rust-stack/references/delivery.md).
 
 ## PHP→Rust migration extension
 
-Keep PHP CI active. Compare equivalent synthetic fixtures in independent DB copies and verify shared-schema coexistence separately. Test prior-schema upgrades, identity/crypto, jobs, storage, authorization, real UI/API parity and recovery after new writes. Use [migration acceptance](../skills/laravel-rust-stack/references/migration-acceptance.md) in addition to applicable greenfield checks. No automatic engine conversion or inferred equivalence.
+Keep PHP CI active. Preserve the existing database engine by default. Compare equivalent synthetic fixtures in independent, version-appropriate PostgreSQL, MySQL, MariaDB, or SQLite targets as applicable, and verify shared-schema coexistence separately. Test prior-schema and ledger upgrades, identity/crypto, jobs, storage, authorization, real UI/API parity and recovery after new writes. Use [migration acceptance](../skills/laravel-rust-stack/references/migration-acceptance.md) in addition to applicable application checks. No automatic engine conversion or inferred equivalence.
