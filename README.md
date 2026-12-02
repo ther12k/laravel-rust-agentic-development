@@ -35,3 +35,7 @@ Copy the entire [skill directory](skills/laravel-rust-stack/README.md) into a su
 ## Validation scope
 
 The distributable skill is Markdown-only. This repository also contains tooling for the static `docs-package` checks; see [Contributing](CONTRIBUTING.md#static-verification). Report static package checks, live ZCode invocation, Laravel Rust runtime execution and same-engine migration compatibility separately. Mermaid syntax checking does not prove rendering. No live invocation, framework build, database run, parity check or deployment is established by this design. Acceptance scenarios are `NOT_RUN`; verify exact versions and current docs for any real project.
+
+## License
+
+This repository is licensed under the [MIT License](LICENSE) (`MIT`). Standalone archives and generated Kit distributions must carry the applicable license text, copyright attribution, and any required third-party notices.
