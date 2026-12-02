@@ -1,6 +1,7 @@
 {
   "name": "laravel-rust-docs-validation",
   "private": true,
+  "license": "MIT",
   "engines": {
     "node": "^22.13.0"
   },
